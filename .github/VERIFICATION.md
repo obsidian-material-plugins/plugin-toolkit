@@ -187,3 +187,8 @@ existing output and link guards. Local Windows verified `npm ci`, all 11
 tests including the junction assertion, and standalone offline installs from
 both newly packed archives. The CLI allowlist contains 11 files and the UI
 allowlist contains six.
+
+The correction's Ubuntu job passed. Its Windows pack check found that Git's
+checkout line endings changed the hashed template README. The contract
+snapshot directory now explicitly checks out its text as LF. The package
+check still compares the exact bytes with the original provenance hashes.

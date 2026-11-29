@@ -1,0 +1,2 @@
+# The packaged snapshots are verified by exact byte hashes.
+/packages/cli/templates/contract/** text eol=lf
