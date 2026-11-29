@@ -85,3 +85,13 @@ label flex basis becoming blank height in native stacked rows. No API/domain/CLI
 change. All four consumer checks and isolated exact-asset proofs pass, alongside
 toolkit11/packed/native-type checks. The broader native matrix, contributor trial
 and independent publication remain open; this does not close T07/T08.
+
+## Portable output paths
+
+The initial hosted Ubuntu test exposed a platform difference when a proposed
+output folder sits under a regular file. The CLI now walks down from the
+project root and reports the same path error on Ubuntu and Windows. Existing
+output and symbolic-link protection remain part of the test and package gates.
+Packaged text uses LF in every checkout so the contract snapshots match their
+recorded provenance hashes. The UI preview entry point retains the exact bytes
+of the reviewed 0.1.1-preview.4 archive until the next UI version.

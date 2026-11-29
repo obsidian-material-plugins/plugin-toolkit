@@ -1,0 +1,4 @@
+# Keep package and template snapshot bytes stable across checkouts.
+/packages/** text=auto eol=lf
+# Preserve the reviewed 0.1.1-preview.4 archive's single CRLF until the next UI version.
+/packages/obsidian-ui/src/index.mjs -text !eol

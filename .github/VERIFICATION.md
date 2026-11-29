@@ -177,3 +177,23 @@ junction were refused. No authoring runtime was installed in the fixture.
 A generated Quartz extension proposal passed local canonical intake.
 All five mocked intake checks passed, including draft and infrastructure
 failures staying open. Published artifacts and host reviews remain separate.
+
+## 29 November 2026 — output validation on a file parent
+
+The initial hosted Ubuntu run returned `ENOTDIR` before the CLI could report
+that an output path overlapped an existing file. Checking path components
+from the project root gives that error on both systems while preserving the
+existing output and link guards. Local Windows verified `npm ci`, all 11
+tests including the junction assertion, and standalone offline installs from
+both newly packed archives. The CLI allowlist contains 11 files and the UI
+allowlist contains six.
+
+The correction's Ubuntu job passed. Its Windows pack check found that Git's
+checkout line endings changed the hashed template README. The contract
+snapshot directory now explicitly checks out its text as LF. The package
+check still compares the exact bytes with the original provenance hashes.
+
+The UI preview archive already used by consumers has one CRLF in its entry
+point. Git had normalized that byte on the initial commit. Keep the reviewed
+file exact for 0.1.1-preview.4 and pin the other packaged text to LF across
+checkouts so future packs agree with the reviewed source bytes.
