@@ -192,3 +192,8 @@ The correction's Ubuntu job passed. Its Windows pack check found that Git's
 checkout line endings changed the hashed template README. The contract
 snapshot directory now explicitly checks out its text as LF. The package
 check still compares the exact bytes with the original provenance hashes.
+
+The UI preview archive already used by consumers has one CRLF in its entry
+point. Git had normalized that byte on the initial commit. Keep the reviewed
+file exact for 0.1.1-preview.4 and pin the other packaged text to LF across
+checkouts so future packs agree with the reviewed source bytes.

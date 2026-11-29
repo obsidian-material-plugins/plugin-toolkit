@@ -92,5 +92,6 @@ The initial hosted Ubuntu test exposed a platform difference when a proposed
 output folder sits under a regular file. The CLI now walks down from the
 project root and reports the same path error on Ubuntu and Windows. Existing
 output and symbolic-link protection remain part of the test and package gates.
-The contract template snapshots use LF in every checkout so the shipped bytes
-match their recorded provenance hashes.
+Packaged text uses LF in every checkout so the contract snapshots match their
+recorded provenance hashes. The UI preview entry point retains the exact bytes
+of the reviewed 0.1.1-preview.4 archive until the next UI version.
