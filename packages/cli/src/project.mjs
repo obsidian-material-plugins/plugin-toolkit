@@ -48,8 +48,7 @@ export async function bundleTarget(project, output, files) {
   for (const name of Object.keys(files)) {
     if (!name || path.isAbsolute(name) || /[\\:\0]/.test(name) || !inside(target, path.resolve(target, name))) throw new Error("Unsafe generated filename.");
   }
-  try { await fs.access(target); throw new Error("Output already exists; choose a fresh directory. Nothing was overwritten."); }
-  catch (error) { if (error.code !== "ENOENT") throw error; }
+  // Walk from the project root so a parent file is reported consistently across platforms.
   for (const relative of [output, ...Object.keys(files).map(name => `${output}/${name}`)]) {
     const parts = path.relative(root, path.resolve(root, relative)).split(path.sep);
     let current = root;
@@ -58,6 +57,7 @@ export async function bundleTarget(project, output, files) {
       try {
         const info = await fs.lstat(current);
         if (info.isSymbolicLink()) throw new Error("Refusing a symbolic-link or junction output path.");
+        if (current === target) throw new Error("Output already exists; choose a fresh directory. Nothing was overwritten.");
         if (!info.isDirectory()) throw new Error("Output overlaps an existing file.");
       } catch (error) { if (error.code !== "ENOENT") throw error; }
     }
