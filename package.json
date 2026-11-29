@@ -1,0 +1,11 @@
+{
+  "name": "material-plugins-toolkit-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "pack:check": "node scripts/check-packages.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

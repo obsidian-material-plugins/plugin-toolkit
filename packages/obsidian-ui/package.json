@@ -1,0 +1,13 @@
+{
+  "name": "@obsidian-material-plugins/obsidian-ui",
+  "version": "0.1.1-preview.4",
+  "description": "Small, independently bundled native Obsidian presentation foundation.",
+  "type": "module",
+  "license": "0BSD",
+  "repository": { "type": "git", "url": "git+https://github.com/obsidian-material-plugins/plugin-toolkit.git", "directory": "packages/obsidian-ui" },
+  "exports": { ".": { "types": "./src/index.d.ts", "import": "./src/index.mjs" }, "./styles.css": "./styles.css" },
+  "types": "./src/index.d.ts",
+  "files": ["src", "styles.css", "README.md", "LICENSE"],
+  "sideEffects": ["./styles.css"],
+  "publishConfig": { "access": "public" }
+}

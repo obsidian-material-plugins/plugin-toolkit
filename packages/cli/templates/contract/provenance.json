@@ -1,0 +1,13 @@
+{
+  "sourceRepository": "https://github.com/obsidian-material-plugins/plugin-contracts",
+  "sourceDirectory": "templates/contract",
+  "sourceState": "unreleased-local-snapshot",
+  "sourcePackageVersion": "0.1.1",
+  "licence": "0BSD",
+  "files": {
+    "README.md": "f434481f5959b03b90e28cc71e4d4282387e2fff0c5d5a00434bf2579562f3e6",
+    "specification.md.tpl": "dd487067d84d9076e4b1c861121e95aaaefd3de95db21a822fceb2c65df9eadd",
+    "merge-request.md.tpl": "50de28fe0e19502671c8099464e8781cd362c87d2a476690379a3fc9ea7a7da5",
+    "proposal.schema.json": "6552577fcd144555c97549ca409aadaef03a251807e3e4c869a9152103998347"
+  }
+}

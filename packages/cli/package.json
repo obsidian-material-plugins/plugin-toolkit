@@ -1,0 +1,13 @@
+{
+  "name": "@obsidian-material-plugins/plugin-toolkit",
+  "version": "0.1.0",
+  "description": "Guided, local-only contract onboarding for Obsidian and Quartz plugins.",
+  "type": "module",
+  "license": "0BSD",
+  "repository": { "type": "git", "url": "git+https://github.com/obsidian-material-plugins/plugin-toolkit.git", "directory": "packages/cli" },
+  "bin": { "material-plugins": "bin/material-plugins.mjs" },
+  "exports": { "./proposal": "./src/proposal.mjs" },
+  "files": ["bin", "src", "templates", "README.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "publishConfig": { "access": "public" }
+}

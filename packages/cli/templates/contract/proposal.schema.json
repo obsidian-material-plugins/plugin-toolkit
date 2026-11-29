@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/obsidian-material-plugins/plugin-contracts/templates/contract/proposal.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "contractId", "contractVersion", "title", "summary", "kind", "hosts", "startingPoint", "repositories", "specification", "fixtures"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "contractId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 80 },
+    "contractVersion": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "kind": { "enum": ["document", "runtime-capability"] },
+    "hosts": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "enum": ["obsidian", "quartz"] } },
+    "startingPoint": { "enum": ["original", "fork", "extension"] },
+    "repositories": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "obsidian": { "$ref": "#/$defs/repository" },
+        "quartz": { "$ref": "#/$defs/repository" }
+      }
+    },
+    "specification": { "type": "string", "pattern": "^contracts/[a-z0-9-]+/v[1-9][0-9]*/README\\.md$" },
+    "fixtures": { "type": "string", "pattern": "^fixtures/[a-z0-9-]+/v[1-9][0-9]*/cases\\.json$" }
+  },
+  "$defs": {
+    "repository": { "type": "string", "pattern": "^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$", "maxLength": 250 }
+  }
+}
